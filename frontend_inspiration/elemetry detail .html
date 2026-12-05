@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed-variant":"#004f58","outline":"#849396","surface-container-low":"#181c24","surface-dim":"#0f131c","inverse-surface":"#dfe2ee","surface-container-high":"#262a33","surface-container":"#1c2028","on-surface-variant":"#bac9cc","on-secondary-fixed":"#001e2f","secondary-container":"#00a2e6","secondary-fixed-dim":"#89ceff","surface-bright":"#353942","surface":"#0f131c","on-tertiary":"#003824","primary":"#c3f5ff","on-primary":"#00363d","on-error-container":"#ffdad6","surface-container-highest":"#31353e","on-surface":"#dfe2ee","on-secondary-container":"#00344e","primary-fixed-dim":"#00daf3","on-secondary":"#00344d","inverse-primary":"#006875","tertiary-container":"#5be9ad","error-container":"#93000a","surface-variant":"#31353e","on-secondary-fixed-variant":"#004c6e","on-background":"#dfe2ee","primary-container":"#00e5ff","secondary":"#89ceff","on-tertiary-container":"#006645","error":"#ffb4ab","on-primary-container":"#00626e","primary-fixed":"#9cf0ff","on-primary-fixed":"#001f24","tertiary-fixed-dim":"#4edea3","tertiary-fixed":"#6ffbbe","on-tertiary-fixed-variant":"#005236","tertiary":"#a8ffd2","surface-container-lowest":"#0a0e16","inverse-on-surface":"#2c3039","outline-variant":"#3b494c","on-tertiary-fixed":"#002113","surface-tint":"#00daf3","background":"#0f131c","secondary-fixed":"#c9e6ff","on-error":"#690005"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"margin":"1rem","gutter-desktop":"1.5rem","gutter-tablet":"1.25rem","space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1.5rem","space-md":"1rem","margin-tablet":"1.5rem","gutter":"1rem","space-xl":"2.5rem","margin-desktop":"2rem"},fontFamily:{"headline-lg":["IBM Plex Sans"],"headline-xl":["IBM Plex Sans"],"body-md":["Inter"],"headline-xl-mobile":["IBM Plex Sans"],"telemetry-display":["JetBrains Mono"],"label-md":["JetBrains Mono"],"label-lg":["JetBrains Mono"],"headline-lg-mobile":["IBM Plex Sans"],"headline-md":["IBM Plex Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"label-sm":["JetBrains Mono"]},fontSize:{"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.01em",fontWeight:"700"}],"telemetry-display":["24px",{lineHeight:"28px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"500"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-lg-mobile":["22px",{lineHeight:"30px",letterSpacing:"0em",fontWeight:"600"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"0em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.06em",fontWeight:"500"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md"><div class="h-20 w-full px-gutter-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary-container text-[28px]">electric_bolt</span><span class="font-headline-lg text-headline-lg text-primary tracking-wider uppercase">ELESPA</span></div><div class="h-8 w-px bg-outline-variant hidden xl:block"></div><div class="hidden md:flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded border border-outline-variant"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary tracking-wider">BAY 04 - ONLINE (CAN-BUS LINKED)</span></div><div class="hidden 2xl:flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container"><span class="font-label-sm text-label-sm text-on-surface-variant">ACTIVE:</span><span class="font-label-sm text-label-sm text-primary">VIN: 7FCT-EV2024-X89 // SOC: 84%</span></div></div><nav class="hidden lg:flex items-center gap-space-xs h-full" data-active-classes="bg-surface-container-high text-primary rounded font-label-lg border-b-2 border-primary-container"><a class="font-label-md text-label-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors uppercase" data-path="vehicles-and-sessions" href="#">Vehicles &amp; Sessions</a><a class="font-label-md text-label-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors uppercase" data-path="diagnostic-ai-chat" href="#">Diagnostic AI Chat</a><a aria-current="page" class="px-space-md py-space-sm transition-colors uppercase bg-surface-container-high text-primary rounded font-label-lg border-b-2 border-primary-container" data-path="telemetry-realtime" href="#">Telemetry Realtime</a><a class="font-label-md text-label-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors uppercase" data-path="past-history-logbook" href="#">Past History / Logbook</a></nav><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs bg-surface-container px-space-md py-space-sm rounded border border-outline-variant hover:border-primary transition-colors text-on-surface-variant hover:text-on-surface min-h-[48px]" type="button"><span class="material-symbols-outlined text-[20px] text-primary-container">barcode_scanner</span><span class="hidden sm:inline font-label-sm text-label-sm uppercase tracking-wide">Scan VIN / Search</span><kbd class="hidden sm:inline font-label-sm text-label-sm bg-surface-container-highest px-space-xs rounded text-outline">/</kbd></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="hidden sm:flex flex-col text-right"><span class="font-label-sm text-label-sm text-on-surface font-semibold">TK-8842</span><span class="font-label-sm text-label-sm text-outline">Senior Master Tech</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-background min-h-[calc(100vh-5rem)]"><div class="flex flex-col w-full">
+<!-- Sub-Header / Breadcrumb Operational Bar -->
+<div class="w-full bg-surface-container-low px-margin-desktop py-space-md flex flex-wrap items-center justify-between gap-space-md shadow-md">
+<div class="flex flex-wrap items-center gap-space-lg">
+<a class="flex items-center gap-space-xs text-primary hover:text-primary-container font-label-md text-label-md uppercase tracking-wider transition-colors" data-path="diagnostic-ai-chat" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span>Back to Diagnostic Chat</span>
+</a>
+<div class="h-4 w-px bg-surface-variant hidden md:block"></div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[20px]">directions_car</span>
+<span class="font-headline-md text-headline-md text-on-surface">2024 Apex GT Hybrid EV</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-space-xs py-0.5 rounded">VIN: WAUZZZ4G8EN019482</span>
+</div>
+</div>
+<!-- Quick Telemetry Flags -->
+<div class="flex flex-wrap items-center gap-space-sm font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded text-on-surface-variant">
+<span class="text-outline">ODO:</span>
+<span class="text-on-surface font-semibold">34,812 km</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded text-on-surface-variant">
+<span class="text-outline">FW:</span>
+<span class="text-on-surface font-semibold">ECU-v4.18.2</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded text-on-surface-variant">
+<span class="text-outline">PACK:</span>
+<span class="text-primary font-semibold">72 kWh NCM 811</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-sm py-space-xs rounded text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-ping"></span>
+<span>CAN: CONNECTED (500 kbps // 0 LOSS)</span>
+</div>
+</div>
+</div>
+<!-- Main Telemetry Body -->
+<div class="w-full px-margin-desktop py-space-lg flex flex-col gap-space-xl">
+<!-- Row 1: Key Health Scores & Lifespan Hero Row -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px]">vital_signs</span>
+<span>Core Subsystem Health Matrix &amp; Predictive RUL</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline">CALCULATED AT RUNTIME // BAY SENSOR HARNESS 04</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Radial 1: Traction Battery -->
+<div class="bg-surface-container p-space-lg rounded-xl flex flex-col justify-between shadow-md relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary-container/10 rounded-full blur-2xl"></div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant block">Subsystem 01</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Traction Battery</h3>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-high text-secondary">MODERATE</span>
+</div>
+<!-- Gauge and Stats -->
+<div class="flex items-center gap-space-lg my-space-md">
+<div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest fill-none" cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary fill-none" cx="50" cy="50" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="65.3" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-telemetry-display text-telemetry-display text-on-surface font-bold">74<span class="text-secondary text-sm">%</span></span>
+<span class="font-label-sm text-[9px] uppercase tracking-tighter text-outline">SoH INDEX</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs font-label-sm text-label-sm">
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">Cell Pairs:</span>
+<span class="text-on-surface font-semibold">96 Supervised</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">Max Cell Delta:</span>
+<span class="text-secondary font-semibold">48 mV</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">Degradation:</span>
+<span class="text-on-surface-variant">DC Fast Cycling</span>
+</div>
+</div>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded">
+            Cell group 3 impedance variance elevated. Unbalanced voltage droop during 120kW discharge pulses.
+          </div>
+</div>
+<!-- Radial 2: Dual Motor Drive Health -->
+<div class="bg-surface-container p-space-lg rounded-xl flex flex-col justify-between shadow-md relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-tertiary-container/10 rounded-full blur-2xl"></div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant block">Subsystem 02</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Dual Motor Drive</h3>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-high text-tertiary">NOMINAL</span>
+</div>
+<div class="flex items-center gap-space-lg my-space-md">
+<div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest fill-none" cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-tertiary fill-none" cx="50" cy="50" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="22.6" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-telemetry-display text-telemetry-display text-on-surface font-bold">91<span class="text-tertiary text-sm">%</span></span>
+<span class="font-label-sm text-[9px] uppercase tracking-tighter text-outline">INTEGRITY</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs font-label-sm text-label-sm">
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">Winding Resist.:</span>
+<span class="text-tertiary font-semibold">0.42 Ω (Nom)</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">Phase Balance:</span>
+<span class="text-tertiary font-semibold">99.2%</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">Resolver Flux:</span>
+<span class="text-on-surface-variant">Calibrated</span>
+</div>
+</div>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded">
+            All three-phase inductances remain symmetrical. Magnetic rotor position sync is within ±0.2 deg.
+          </div>
+</div>
+<!-- Radial 3: Power Inverter Controller -->
+<div class="bg-surface-container p-space-lg rounded-xl flex flex-col justify-between shadow-md relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-error-container/20 rounded-full blur-2xl"></div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant block">Subsystem 03</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Power Inverter</h3>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-error-container text-on-error-container animate-pulse">CRITICAL</span>
+</div>
+<div class="flex items-center gap-space-lg my-space-md">
+<div class="relative w-24 h-24 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest fill-none" cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-error fill-none" cx="50" cy="50" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="130.6" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-telemetry-display text-telemetry-display text-error font-bold">48<span class="text-error text-sm">%</span></span>
+<span class="font-label-sm text-[9px] uppercase tracking-tighter text-outline">STABILITY</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs font-label-sm text-label-sm">
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">IGBT Junction:</span>
+<span class="text-error font-semibold">88.5 °C</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">Gate Driver:</span>
+<span class="text-error font-semibold">Err 0x4B</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<span class="text-outline">Coolant Flow:</span>
+<span class="text-error font-semibold">1.8 L/min (Low)</span>
+</div>
+</div>
+</div>
+<div class="font-body-sm text-body-sm text-error bg-surface-container-low p-space-sm rounded">
+            Thermal threshold breached. Primary heat sink delta over +24°C compared to stator loop.
+          </div>
+</div>
+<!-- Card 4: Prominent Remaining Useful Life (RUL) -->
+<div class="bg-surface-container-high p-space-lg rounded-xl flex flex-col justify-between shadow-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-error via-secondary to-primary"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">RUL Prognostic Engine</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">hourglass_bottom</span>
+</div>
+<div class="my-space-md flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Estimated Operating Window</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-telemetry-display text-[44px] leading-tight text-primary font-bold">420</span>
+<span class="font-headline-md text-headline-md text-on-surface-variant font-medium">HOURS</span>
+</div>
+<span class="font-label-sm text-label-sm text-error mt-0.5">Hardware maintenance mandatory prior to depletion</span>
+</div>
+<!-- Mini Inline Predictive Chart -->
+<div class="w-full bg-surface-container-low p-space-sm rounded flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline font-label-sm text-[10px]">
+<span>CURRENT (NOW)</span>
+<span>RESTRICTION RUNAWAY</span>
+<span>0h STOP</span>
+</div>
+<svg class="w-full h-12 text-primary" preserveaspectratio="none" viewbox="0 0 200 40">
+<defs>
+<lineargradient id="rulGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00daf3" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#00daf3" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M 0,10 Q 70,12 120,24 T 200,38 L 200,40 L 0,40 Z" fill="url(#rulGrad)"></path>
+<path d="M 0,10 Q 70,12 120,24 T 200,38" fill="none" stroke="currentColor" stroke-width="2"></path>
+<circle class="fill-error animate-pulse" cx="120" cy="24" r="3"></circle>
+</svg>
+<div class="font-label-sm text-[11px] text-on-surface-variant truncate">
+              Lead factor: <strong class="text-on-surface">Inverter Coolant Flow Restriction</strong>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Row 2: Active DTC Code Inspector Grid -->
+<section class="bg-surface-container rounded-xl shadow-md overflow-hidden flex flex-col">
+<div class="px-space-lg py-space-md bg-surface-container-high flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-error text-[22px]">warning</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Active Diagnostic Trouble Codes (DTCs)</h2>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-space-sm py-0.5 rounded font-bold">3 ACTIVE / INTERMITTENT</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span>CAN PROTOCOL: ISO 14229 UDS</span>
+<span>//</span>
+<span>LAST DTC REFRESH: LIVE</span>
+</div>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="py-space-sm px-space-lg">DTC Code</th>
+<th class="py-space-sm px-space-md">Severity</th>
+<th class="py-space-sm px-space-lg">Technical Description</th>
+<th class="py-space-sm px-space-md">ECU Status</th>
+<th class="py-space-sm px-space-lg">Freeze-Frame Snapshot</th>
+<th class="py-space-sm px-space-md text-right">Triage Action</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1: High Severity -->
+<tr class="bg-surface-container hover:bg-surface-container-high transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-telemetry-display text-label-lg text-error font-bold tracking-wider">P0AEE</span>
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-space-xs py-0.5 rounded uppercase font-semibold">High Priority</span>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="font-body-md text-body-md text-on-surface font-medium">Inverter Temperature Sensor Circuit High</div>
+<div class="text-outline font-label-sm text-label-sm">Signal out of physiological range on CAN Channel ID 0x2A1</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-error font-label-sm text-label-sm uppercase font-semibold">Confirmed Fault</span>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-lowest px-space-sm py-1 rounded inline-block">
+                  88.5 °C @ 2,840 RPM | 148 Nm | Flow 1.8 L/m
+                </div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="bg-surface-container-highest hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm px-space-md py-space-xs rounded transition-colors uppercase tracking-wider" type="button">
+                  Isolate Node
+                </button>
+</td>
+</tr>
+<!-- Row 2: Medium Severity -->
+<tr class="bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-telemetry-display text-label-lg text-secondary font-bold tracking-wider">P0A80</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="bg-surface-container-highest text-secondary font-label-sm text-label-sm px-space-xs py-0.5 rounded uppercase font-semibold">Medium</span>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="font-body-md text-body-md text-on-surface font-medium">Replace Hybrid Battery Pack Cell Group 3</div>
+<div class="text-outline font-label-sm text-label-sm">High delta V detected during fast-rate regenerative capture</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-secondary font-label-sm text-label-sm uppercase font-semibold">Pending Triage</span>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-lowest px-space-sm py-1 rounded inline-block">
+                  Delta: 48mV | Cell 18: 3.72V | Cell 19: 3.67V
+                </div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="bg-surface-container-highest hover:bg-secondary hover:text-on-secondary text-on-surface font-label-sm text-label-sm px-space-md py-space-xs rounded transition-colors uppercase tracking-wider" type="button">
+                  Rebalance Pack
+                </button>
+</td>
+</tr>
+<!-- Row 3: Low Severity -->
+<tr class="bg-surface-container hover:bg-surface-container-high transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-telemetry-display text-label-lg text-on-surface-variant font-bold tracking-wider">P0AC0</span>
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-space-xs py-0.5 rounded uppercase font-semibold">Low</span>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="font-body-md text-body-md text-on-surface font-medium">Hybrid Battery Current Sensor Range / Performance</div>
+<div class="text-outline font-label-sm text-label-sm">Hall-effect sensor zero-point jitter detected on bus wakeup</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase font-semibold">Intermittent (3x)</span>
+</td>
+<td class="py-space-md px-space-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-lowest px-space-sm py-1 rounded inline-block">
+                  Offset +1.2A @ 0.0A Static Standby
+                </div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-sm text-label-sm px-space-md py-space-xs rounded transition-colors uppercase tracking-wider" type="button">
+                  Zero Sensor
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Row 3: Live Raw Sensor Telemetry Grid (Multi-channel oscilloscope/matrix cards) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container text-[18px]">query_stats</span>
+<span>Multi-Channel Automotive Bus Telemetry &amp; Waveforms</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm">
+<span class="text-tertiary flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+            SAMPLING: 250 Hz (CAN-FD CH-1,2,3)
+          </span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Channel 1: High Voltage Pack -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col justify-between shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[20px]">bolt</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">HV Pack Matrix</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">BMS_MASTER: 0x7E0</span>
+</div>
+<!-- Waveform SVG -->
+<div class="w-full bg-surface-container-low rounded my-space-md p-space-sm flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline font-label-sm text-[10px]">
+<span>PACK DISCHARGE STREAM</span>
+<span class="text-primary">394.2 V DC</span>
+</div>
+<svg class="w-full h-16 text-primary-container" preserveaspectratio="none" viewbox="0 0 240 60">
+<path d="M 0,35 L 20,34 L 40,36 L 60,32 L 80,48 L 100,20 L 120,22 L 140,34 L 160,33 L 180,35 L 200,34 L 220,36 L 240,35" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M 0,35 L 20,34 L 40,36 L 60,32 L 80,48 L 100,20 L 120,22 L 140,34 L 160,33 L 180,35 L 200,34 L 220,36 L 240,35 L 240,60 L 0,60 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+<!-- Metric Readouts -->
+<div class="grid grid-cols-2 gap-space-sm font-label-sm text-label-sm">
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Terminal Voltage</span>
+<span class="font-telemetry-display text-telemetry-display text-on-surface">394.2 <span class="text-xs text-outline">V</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Current Draw</span>
+<span class="font-telemetry-display text-telemetry-display text-secondary">-42.8 <span class="text-xs text-outline">A</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Min Cell Temp</span>
+<span class="font-telemetry-display text-telemetry-display text-tertiary">24.1 <span class="text-xs text-outline">°C</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Max Cell Temp</span>
+<span class="font-telemetry-display text-telemetry-display text-secondary">32.8 <span class="text-xs text-outline">°C</span></span>
+</div>
+</div>
+</div>
+<!-- Channel 2: Thermal Loop -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col justify-between shadow-md relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error text-[20px]">device_thermostat</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Thermal Loop (TMS)</h3>
+</div>
+<span class="font-label-sm text-label-sm text-error bg-error-container/40 px-space-xs py-0.5 rounded uppercase">FAULTED</span>
+</div>
+<!-- Waveform SVG with Alert spike -->
+<div class="w-full bg-surface-container-low rounded my-space-md p-space-sm flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline font-label-sm text-[10px]">
+<span>INVERTER / STATOR GRADIENT</span>
+<span class="text-error font-bold animate-pulse">88.5 °C EXCEEDED</span>
+</div>
+<svg class="w-full h-16 text-error" preserveaspectratio="none" viewbox="0 0 240 60">
+<path d="M 0,45 L 30,44 L 60,40 L 90,38 L 120,25 L 150,15 L 180,12 L 210,10 L 240,8" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M 0,45 L 30,44 L 60,40 L 90,38 L 120,25 L 150,15 L 180,12 L 210,10 L 240,8 L 240,60 L 0,60 Z" fill="currentColor" fill-opacity="0.1"></path>
+</svg>
+</div>
+<!-- Metric Readouts -->
+<div class="grid grid-cols-2 gap-space-sm font-label-sm text-label-sm">
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Inverter Core</span>
+<span class="font-telemetry-display text-telemetry-display text-error font-bold">88.5 <span class="text-xs text-outline">°C</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Motor Stator</span>
+<span class="font-telemetry-display text-telemetry-display text-tertiary">54.2 <span class="text-xs text-outline">°C</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Coolant Line Pres.</span>
+<span class="font-telemetry-display text-telemetry-display text-on-surface">1.2 <span class="text-xs text-outline">bar</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Coolant Flow Rate</span>
+<span class="font-telemetry-display text-telemetry-display text-error">1.8 <span class="text-xs text-outline">L/m</span></span>
+</div>
+</div>
+</div>
+<!-- Channel 3: Powertrain Dynamics -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col justify-between shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">speed</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Powertrain Dynamics</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">MCU_CAN: 0x18F</span>
+</div>
+<!-- Waveform SVG -->
+<div class="w-full bg-surface-container-low rounded my-space-md p-space-sm flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline font-label-sm text-[10px]">
+<span>RESOLVER ROTATION PROFILE</span>
+<span class="text-secondary">2,840 RPM</span>
+</div>
+<svg class="w-full h-16 text-secondary" preserveaspectratio="none" viewbox="0 0 240 60">
+<path d="M 0,30 Q 15,10 30,30 T 60,30 T 90,30 T 120,30 T 150,30 T 180,30 T 210,30 T 240,30" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path d="M 0,30 Q 15,10 30,30 T 60,30 T 90,30 T 120,30 T 150,30 T 180,30 T 210,30 T 240,30 L 240,60 L 0,60 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+<!-- Metric Readouts -->
+<div class="grid grid-cols-2 gap-space-sm font-label-sm text-label-sm">
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Motor Stator RPM</span>
+<span class="font-telemetry-display text-telemetry-display text-on-surface">2,840 <span class="text-xs text-outline">rpm</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Torque Demand</span>
+<span class="font-telemetry-display text-telemetry-display text-on-surface">148 <span class="text-xs text-outline">Nm</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">DC-DC 12V Rail</span>
+<span class="font-telemetry-display text-telemetry-display text-tertiary">13.8 <span class="text-xs text-outline">V</span></span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded flex flex-col">
+<span class="text-outline">Inverter Efficiency</span>
+<span class="font-telemetry-display text-telemetry-display text-secondary">88.2 <span class="text-xs text-outline">%</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Workshop Photography Context Grid (Image Integration) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="relative rounded-xl overflow-hidden shadow-md h-48 bg-surface-container">
+<img class="w-full h-full object-cover opacity-60" data-alt="High-voltage lithium nickel cobalt manganese EV battery pack disassembled in a high-tech clean automotive bay with blue LED overhead lighting, glowing fiber optics, showing individual modular cell arrays and wiring harnesses in dark moody tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgoA89bnvTulFLWBQViiHsS7XdDWlfUkQySGYOGQ5jalmnrklyBBjPHTYrfWlPS5wn06mEeW8p-vKrQjztB6VssgpaW_YpCpmIKu34I5YG61XHr5Z7bAdmKlepgi5r5_7wf2KrG7JBCvVC_6N0RqQ3nVtRjpk-WOkQj3bO8g8dI6T7aEv405cJArzl46GNLN490N5xZAk6lBxehQ85QOyIprg2Sz4ip-YDy3uz9ac5sn-KQDsAOC2gDQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/40 to-transparent p-space-md flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">Pack Architecture</span>
+<span class="font-body-sm text-body-sm text-on-surface">72 kWh NCM 811 Structural Skid Tray</span>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden shadow-md h-48 bg-surface-container">
+<img class="w-full h-full object-cover opacity-60" data-alt="Close up of a liquid-cooled silicon carbide dual inverter power module with thick orange high-voltage cables and polished copper busbars under focused workshop spotlight with dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmbzqtBGOj5Zg-7lJnNjHSpuHZxvRduzHwsgvakmeZ1YcrrpQetoFvfKT2KjS6SVKdajUjEfsl86z0P_DZaVIrSZ8DqhBk0dgavZZw-PHjGuiN2hWmHkPKAyh21FZ-dLOgOg8aT4Fyb_przNPTmr3AzgAHrKTGWLjxtjAWC_Z4rSVA6CTcgr-yFG7pHNzXAZcko7mMpNtEhp0wbX-9-IohChJKrKe453izzpp9KicfFsZUZlelyreHBg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/40 to-transparent p-space-md flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-error uppercase font-bold">Thermal Interface Area</span>
+<span class="font-body-sm text-body-sm text-on-surface">Primary SiC MOSFET / Inverter Heat Exchanger</span>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden shadow-md h-48 bg-surface-container">
+<img class="w-full h-full object-cover opacity-60" data-alt="Automotive diagnostic technician holding a rugged industrial tablet near the open carbon-fiber hood of a modern hybrid electric supercar in an illuminated diagnostic workshop bay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_jegaGPjlYZYrmPqX-CrlEY16XORUt4db7PwqXRj6z412RIGli6ybnGGtHTQZkeSu35v8JYT7LLF6PkXRk4vefhLC5lVWzWXOBlGP8aD7a5xo44O6xKiF7LnPFDLAabSfpdzFMoaI6Jlt7zbDAilcfNMXMlgFjZ-w9yv070goR53_kitreFZucWl45uGzLaXsx6Z0li9yknd6bGXkzVk_i6D7dvvo8vuK_aYq39mwtnSxmz2kzPlboQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-surface-dim/40 to-transparent p-space-md flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold">Physical Inspection</span>
+<span class="font-body-sm text-body-sm text-on-surface">Bay 04 Direct Oscilloscope Tap Connected</span>
+</div>
+</div>
+</section>
+<!-- Row 4: Workshop Diagnostic Action Strip -->
+<section class="bg-surface-container-high p-space-lg rounded-xl flex flex-col md:flex-row items-center justify-between gap-space-md shadow-xl">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[28px]">terminal</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Workshop Control &amp; Telemetry Export</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Execute calibrated actuator triggers or dump synchronized CAN-bus frames for AI triage.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md w-full md:w-auto">
+<!-- Action 1: Export CSV -->
+<button class="flex-1 md:flex-none flex items-center justify-center gap-space-xs bg-surface-container-highest hover:bg-surface-bright text-on-surface px-space-lg py-space-md rounded min-h-[48px] font-label-md text-label-md uppercase tracking-wider transition-colors" id="btnExport" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Export CSV Dump</span>
+</button>
+<!-- Action 2: Trigger Bidirectional Actuator -->
+<button class="flex-1 md:flex-none flex items-center justify-center gap-space-xs bg-secondary-container hover:bg-secondary text-on-secondary-container px-space-lg py-space-md rounded min-h-[48px] font-label-md text-label-md uppercase tracking-wider transition-colors shadow-md font-semibold" id="btnActuator" type="button">
+<span class="material-symbols-outlined text-[20px]">water_pump</span>
+<span>Trigger Coolant Actuator Test</span>
+</button>
+<!-- Action 3: Send Snapshot to Diagnostic Chat -->
+<button class="flex-1 md:flex-none flex items-center justify-center gap-space-xs bg-primary-container hover:bg-primary text-on-primary-container px-space-lg py-space-md rounded min-h-[48px] font-label-md text-label-md uppercase tracking-wider transition-colors shadow-md font-semibold" id="btnSnapshot" type="button">
+<span class="material-symbols-outlined text-[20px]">send_time_extension</span>
+<span>Send Snapshot to AI Chat</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btnActuator = document.getElementById('btnActuator');
+      const btnExport = document.getElementById('btnExport');
+      const btnSnapshot = document.getElementById('btnSnapshot');
+
+      if (btnActuator) {
+        btnActuator.addEventListener('click', () => {
+          const originalContent = btnActuator.innerHTML;
+          btnActuator.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>CYCLING PUMP (100% DUTY)...</span>';
+          btnActuator.classList.add('opacity-80');
+          setTimeout(() => {
+            btnActuator.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>ACTUATOR CYCLE COMPLETE (FLOW: 4.2 L/M)</span>';
+            setTimeout(() => {
+              btnActuator.innerHTML = originalContent;
+              btnActuator.classList.remove('opacity-80');
+            }, 3000);
+          }, 2500);
+        });
+      }
+
+      if (btnExport) {
+        btnExport.addEventListener('click', () => {
+          const original = btnExport.innerHTML;
+          btnExport.innerHTML = '<span class="material-symbols-outlined text-[20px]">file_download_done</span><span>DUMP READY (34.8 MB)</span>';
+          setTimeout(() => {
+            btnExport.innerHTML = original;
+          }, 2000);
+        });
+      }
+
+      if (btnSnapshot) {
+        btnSnapshot.addEventListener('click', () => {
+          const original = btnSnapshot.innerHTML;
+          btnSnapshot.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span><span>DISPATCHED TO SESSION #89</span>';
+          setTimeout(() => {
+            btnSnapshot.innerHTML = original;
+          }, 2200);
+        });
+      }
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md mt-auto"><div class="w-full px-gutter-desktop flex flex-col md:flex-row items-center justify-between gap-space-sm text-outline"><div class="flex items-center gap-space-md font-label-sm text-label-sm"><span class="text-primary-container font-semibold">ELESPA DIAGNOSTICS ARCHITECTURE v4.19</span><span>// PROTOCOL: ISO 14229 (UDS ON CAN-FD)</span><span>// BITRATE: 5.0 Mbps</span></div><div class="font-label-sm text-label-sm">© 2024 ELESPA Mobility Industrial Systems. Workshop Terminal Certified.</div></div></footer></body></html>

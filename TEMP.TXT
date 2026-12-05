@@ -1,0 +1,507 @@
+• load the session context,
+• retrieve telemetry,
+• search the knowledge base,
+• assemble diagnostic context,
+• call Ollama,
+• save the technician and assistant messages.
+
+You can also test the backend directly:
+
+$headers = @{
+    "X-API-Key" = "your-api-key"
+    "Content-Type" = "application/json"
+}
+
+$body = @{
+    query = "The battery temperature is high. What should I check?"
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+  -Method Post `
+  -Uri "http://127.0.0.1:8000/chat/session/SESSION_ID/query" `
+  -Headers $headers `
+  -Body $body
+
+8. Important knowledge-base requirement
+
+The query pipeline also requires the retrieval knowledge base. Before testing a real diagnostic response, run:
+
+python -m app.kb.ingestion.run
+python -m app.kb.vectorstore.build_index
+
+This creates:
+
+data/processed/chunks.jsonl
+data/chroma_db/
+
+Without the processed chunks file, retrieval will degrade or fail even if Ollama is working.
+
+9. Troubleshooting
+
+Check that Ollama is reachable:
+
+Invoke-RestMethod http://localhost:11434/api/tags
+
+Check that the model exists:
+
+ollama list
+
+If the backend reports model errors:
+
+ollama pull llama3.1:8b
+
+If Ollama is running on another machine, set:
+
+OLLAMA_HOST=http://HOST_IP:11434
+
+Then make sure port  11434  is reachable from the backend machine.
+wen2.5
+Thought for 4s
+
+If you mean Qwen 2.5, use the Ollama model tag  qwen2.5 .
+
+ollama pull qwen2.5:7b
+
+Test it:
+
+ollama run qwen2.5:7b
+
+Update the backend  .env :
+
+OLLAMA_HOST=http://localhost:11434
+OLLAMA_MODEL=qwen2.5:7b
+
+Then restart FastAPI:
+
+uvicorn main:app --reload
+
+Verify the model is installed:
+
+ollama list
+
+Available variants include:
+
+qwen2.5:0.5b
+qwen2.5:1.5b
+qwen2.5:3b
+qwen2.5:7b
+qwen2.5:14b
+qwen2.5:32b
+qwen2.5:72b
+
+For a normal development laptop, start with:
+
+OLLAMA_MODEL=qwen2.5:7b
+
+If you literally meant a model named  wen2.5 , check available tags with:
+
+ollama search wen2.5
+
+but the commonly supported Ollama model is  qwen2.5 .
+done, how to test the complete app
+Test the application in this order.
+
+1. Confirm Ollama
+
+ollama list
+
+Confirm your selected model appears, for example:
+
+qwen2.5:7b
+
+Test it directly:
+
+ollama run qwen2.5:7b
+
+Exit with  Ctrl+C .
+
+Also verify the Ollama API:
+
+Invoke-RestMethod http://localhost:11434/api/tags
+
+2. Start the backend
+
+Open terminal 1:
+
+cd "C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main"
+.\.venv\Scripts\Activate.ps1
+uvicorn main:app --reload
+
+Expected log:
+
+Application startup complete.
+Uvicorn running on http://127.0.0.1:8000
+
+3. Check Supabase connectivity
+
+Open terminal 2:
+
+$headers = @{
+    "X-API-Key" = "your-api-key-from-.env"
+}
+
+Invoke-RestMethod `
+  -Uri "http://127.0.0.1:8000/health" `
+  -Headers $headers
+
+Expected:
+
+{
+  "status": "ok",
+  "database": "healthy",
+  "service": "AI Technician Assistant API"
+}
+
+If  API_KEY  is not exported as a PowerShell environment variable, replace the header value with the exact value from  .env .
+
+4. Start the frontend
+
+Open terminal 3:
+
+cd "C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main\frontend"
+npm run dev
+
+Open the displayed URL, usually:
+
+http://localhost:5173
+
+5. Seed telemetry
+
+Before testing diagnostics, send telemetry for the same vehicle ID you will use in the frontend.
+
+Open terminal 4:
+
+cd "C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main"
+.\.venv\Scripts\Activate.ps1
+python app\services\seed_telemetry.py
+
+Keep this running. It continuously sends synthetic telemetry.
+
+The seed script currently uses:
+
+123e4567-e89b-12d3-a456-426614174000
+
+Use that same vehicle ID in the frontend.
+
+6. Verify telemetry directly
+
+$headers = @{
+    "X-API-Key" = "your-api-key-from-.env"
+}
+
+Invoke-RestMethod `
+  -Uri "http://127.0.0.1:8000/telemetry/123e4567-e89b-12d3-a456-426614174000/latest" `
+  -Headers $headers
+
+You should receive:
+
+•  log_id 
+•  timestamp 
+•  active_dtcs 
+•  health_scores 
+•  rul_estimate_hours 
+•  raw_telemetry 
+
+7. Test through the frontend
+
+At  http://localhost:5173 :
+
+1. Enter:
+Vehicle ID: 123e4567-e89b-12d3-a456-426614174000
+Technician ID: TECH-001
+2. Click Start New Session.
+3. Confirm navigation to  /session/<session_id> .
+4. Enter:
+The inverter temperature is high. What should I check?
+5. Click Send.
+6. Wait for the diagnostic analysis state.
+7. Confirm an assistant response appears.
+8. Confirm messages are stored after refreshing the page.
+9. Open  /history  and verify the saved session.
+10. Open:
+/telemetry/123e4567-e89b-12d3-a456-426614174000
+and verify the latest telemetry display.
+
+8. Test the complete API flow manually
+
+Create a session:
+
+$headers = @{
+    "X-API-Key" = "your-api-key-from-.env"
+    "Content-Type" = "application/json"
+}
+
+$sessionBody = @{
+    vehicle_id = "123e4567-e89b-12d3-a456-426614174000"
+    technician_id = "TECH-001"
+} | ConvertTo-Json
+
+$session = Invoke-RestMethod `
+  -Method Post `
+  -Uri "http://127.0.0.1:8000/chat/session" `
+  -Headers $headers `
+  -Body $sessionBody
+
+$session | ConvertTo-Json
+$sessionId = $session.session_id
+
+Query the diagnostic assistant:
+
+$queryBody = @{
+    query = "The battery temperature is high and the inverter has a warning. What should I inspect first?"
+} | ConvertTo-Json
+
+$result = Invoke-RestMethod `
+  -Method Post `
+  -Uri "http://127.0.0.1:8000/chat/session/$sessionId/query" `
+  -Headers $headers `
+  -Body $queryBody `
+  -TimeoutSec 30
+
+$result | ConvertTo-Json -Depth 10
+
+Expected response fields:
+
+{
+  "session_id": "...",
+  "response": "...",
+  "sources": [],
+  "degraded_steps": []
+}
+
+Then retrieve the stored conversation:
+
+Invoke-RestMethod `
+  -Uri "http://127.0.0.1:8000/chat/session/$sessionId" `
+  -Headers $headers |
+  ConvertTo-Json -Depth 10
+
+You should see both:
+
+user
+assistant
+
+9. Run the existing API audit
+
+With the backend running:
+
+python audit.py `
+  --base-url http://127.0.0.1:8000 `
+  --vehicle-id 123e4567-e89b-12d3-a456-426614174000
+
+Important: the current  audit.py  health request does not send the  X-API-Key  header. If it reports  403 , either update the audit script to include the header or run the checks manually.
+
+10. Interpret common failures
+
+┌────────────────────────────┬──────────────────────────────────────────────┬──────────────────────────────────────────────────────────┐
+│ Error                      │ Meaning                                      │ Action                                                   │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 403                        │ Missing or incorrect API key                 │ Match .env and request header                            │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 404 No telemetry records   │ No telemetry for that vehicle                │ Run the seed script using the same vehicle ID            │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 404 Chat session not found │ Invalid session ID                           │ Create a new session                                     │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ No module named ...        │ Missing Python dependency                    │ Activate .venv, then run pip install -r requirements.txt │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ Ollama connection error    │ Ollama is stopped or unreachable             │ Run ollama serve and verify port 11434                   │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ Model not found            │ Model is not downloaded                      │ Run ollama pull qwen2.5:7b                               │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ Empty retrieval sources    │ Knowledge base not indexed                   │ Run ingestion and vector index commands                  │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ Frontend API network error │ Backend is not running or proxy is incorrect │ Start FastAPI on port 8000                               │
+├────────────────────────────┼──────────────────────────────────────────────┼──────────────────────────────────────────────────────────┤
+│ 422                        │ Request body does not match API schema       │ Check Swagger at /docs                                   │
+└────────────────────────────┴──────────────────────────────────────────────┴──────────────────────────────────────────────────────────┘
+
+For full retrieval-backed responses, also run once:
+
+python -m app.kb.ingestion.run
+python -m app.kb.vectorstore.build_index
+
+Then restart the backend and repeat the diagnostic query.
+403: Could not validate API credentials when i click start session
+Thought for 2s
+
+Read client.ts L1:70 (70 lines read)
+
+Search "frontend/.env*" in ai-technician-assistant-main No matches found
+
+Read main.py L25:55 (31 lines read)
+
+Search "^API_KEY=" (ai-technician-assistant-main\.env) No matches found
+
+Thought for 3s
+
+Edit  Create ai-technician-assistant-main\frontend\.env.example  Create ai-technician-assistant-main\frontend\.env
+
+Thought for 3s
+
+Shell Verify frontend API key configuration 13 lines…
+Set-Location 'C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main\frontend'; npm run build
+
+The frontend was sending an empty  X-API-Key  because  frontend/.env  did not exist. I added:
+
+VITE_API_BASE_URL=/
+VITE_API_KEY=elespa-test-key-2026
+
+The backend accepts this default key.
+
+Restart both services because Vite loads environment variables only at startup:
+
+# Terminal 1
+uvicorn main:app --reload
+
+# Terminal 2
+cd frontend
+npm run dev
+
+Then refresh the frontend and click Start New Session again.
+
+If your backend  .env  uses a custom key, make the frontend value identical:
+
+VITE_API_KEY=the-exact-value-from-backend-.env
+
+The frontend build passed after the change.
+he telemetry ingestion endpoint is working correctly:
+
+POST /telemetry/ingest → 200 OK
+
+However, when I send a technician query, the diagnostic pipeline fails.
+
+The main error is:
+
+FileNotFoundError: [Errno 2] No such file or directory:
+'data\\processed\\chunks.jsonl'
+
+The error originates from:
+
+app/kb/retrieval/search.py
+
+Specifically:
+
+def _load_corpus():
+    with CHUNKS_PATH.open(encoding="utf-8") as fh:
+
+The retrieval flow is:
+
+/chat/session/{session_id}/query
+        ↓
+orchestrator.py
+        ↓
+_run_retrieval_reasoning_generation()
+        ↓
+search(query, 5)
+        ↓
+_load_corpus()
+        ↓
+data/processed/chunks.jsonl
+        ↓
+FileNotFoundError
+
+Because retrieval fails, context assembly subsequently fails here:
+
+app/reasoning/assembly.py
+    ↓
+lookup_dtcs()
+    ↓
+lookup_dtc()
+    ↓
+_load_corpus()
+
+Then the diagnostic pipeline eventually times out:
+
+asyncio.exceptions.TimeoutError
+Thought for 3s
+
+Search "data/processed/*" in ai-technician-assistant-main No matches found
+
+Read search.py L1:65 (65 lines read)
+Read run.py L1:45 (44 lines read)
+Read orchestrator.py L65:180 (106 lines read)
+
+Edit  Edit ai-technician-assistant-main\app\kb\retrieval\search.py  Edit ai-technician-assistant-main\app\kb\ingestion\run.py  Edit ai-technician-assistant-main\app\kb\vectorstore\build_index.py  Edit ai…
+
+Shell Generate processed retrieval corpus 46 lines…
+Set-Location 'C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main'; .\.venv\Scripts\python.exe -m app.kb.ingestion.run
+Shell Build Chroma retrieval index 12 lines…
+Set-Location 'C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main'; .\.venv\Scripts\python.exe -m app.kb.vectorstore.build_index
+
+Read shell output Waiting up to 60 seconds for command output 17 lines
+C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by 
+default to efficiently store duplicated files but your machine does not support them in C:\Users\Asad Sayyed\.cache\huggingface\hub\models--BAAI--bge-small-en-v1.5. Caching files will still work but 
+in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see 
+https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by 
+default to efficiently store duplicated files but your machine does not support them in C:\Users\Asad Sayyed\.cache\huggingface\hub. Caching files will still work but in a degraded version that might 
+require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see 
+https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading chunks from C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main\data\processed\chunks.jsonl ...
+  94 chunks loaded.
+Embedding and upserting in batches ...
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  23%|##2       | 45/199 [00:00<00:00, 405.01it/s]
+Loading weights:  43%|####3     | 86/199 [00:00<00:00, 404.60it/s]
+Loading 
+weights: 100%|##########| 199/199 [00:00<00:00, 863.14it/s]
+  Upserted batch 1�32
+  Upserted batch 33�64
+  Upserted batch 65�94
+Collection count after build: 94
+<shellId: 50 completed with exit code 0>
+
+Shell Verify retrieval corpus and index 5 lines…
+Set-Location 'C:\Users\Asad Sayyed\Desktop\Elespa Industry\ai-technician-assistant-main'; .\.venv\Scripts\python.exe -c "from app.kb.retrieval.search import search; r=search('battery temperature high P0A…
+
+Thought for 6s
+
+Fixed the retrieval pipeline.
+
+Root cause
+
+ search.py  used:
+
+Path("data/processed/chunks.jsonl")
+
+That path depended on the process working directory. The corpus file also had not been generated yet.
+
+Changes made
+
+• Updated retrieval to resolve paths from the repository root.
+• Updated ingestion defaults to work regardless of the current working directory.
+• Updated ChromaDB storage path resolution.
+• Updated vector-index build path resolution.
+
+Generated the knowledge base
+
+94 chunks generated
+71 owner-manual chunks
+23 DTC chunks
+
+Generated:
+
+data/processed/chunks.jsonl
+data/chroma_db/
+
+Built the Chroma index successfully:
+
+Collection count after build: 94
+
+Retrieval was also verified successfully with a sample query returning five results, including:
+
+dtc_P0A80
+
+Restart the backend and retry:
+
+uvicorn main:app --reload
+
+Then submit the technician query again. The  FileNotFoundError  should no longer occur, and the retrieval stage should no longer be the reason for the pipeline timeout

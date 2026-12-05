@@ -1,0 +1,32 @@
+# Environment variables
+.env
+.env.*
+*.pem
+
+# Virtual environments
+venv/
+env/
+.venv/
+Pipfile.lock
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.$py.class
+*.so
+
+# local databases and vector stores
+*.sqlite3
+*.db
+chroma_db/
+local_data/
+
+# IDE Generated files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Knowledge Base data
+data/chroma_db/
+data/processed/*.jsonl

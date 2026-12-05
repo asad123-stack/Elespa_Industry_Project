@@ -1,0 +1,568 @@
+{
+  "_note": "Synthetic demonstration data, not official Elespa or Ather documentation.",
+  "dtcs": [
+    {
+      "code": "P0A80",
+      "code_type": "standard_obd2",
+      "subsystem": "battery",
+      "severity": "high",
+      "description": "Replace Hybrid/EV Battery Pack. Internal cell degradation or severe cell imbalance detected by BMS.",
+      "probable_causes": [
+        "Uneven cell ageing across series modules",
+        "Internal cell high resistance or micro-short",
+        "Weak module failing capacity load test"
+      ],
+      "inspection_steps": [
+        "Connect diagnostic tool and read individual module voltages",
+        "Verify module voltage delta under high-load acceleration and regenerative braking",
+        "Inspect pack physical casing for swelling or moisture ingress"
+      ],
+      "recommended_action": "Perform full pack capacity diagnostic discharge. Replace weak battery module or entire traction battery pack assembly.",
+      "safety_note": "High-voltage system hazard. De-energize high-voltage disconnect switch and verify zero potential before opening battery enclosure. Only certified EV technicians may service the pack.",
+      "related_telemetry": [
+        "battery_health",
+        "pack_voltage",
+        "rul_hours",
+        "failure_prediction"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A7F",
+      "code_type": "standard_obd2",
+      "subsystem": "battery",
+      "severity": "high",
+      "description": "Hybrid Battery Pack Deterioration. Traction battery state-of-health (SoH) and usable storage capacity have fallen below acceptable operating threshold.",
+      "probable_causes": [
+        "High cycle life degradation",
+        "Prolonged exposure to excessive ambient temperatures",
+        "Repeated deep discharge cycles below critical cut-off"
+      ],
+      "inspection_steps": [
+        "Read BMS state-of-health (SoH) parameter and cumulative Ah throughput",
+        "Perform full calibration charge-discharge cycle using dedicated workshop balancer",
+        "Check for persistent cell divergence during CC/CV charge transition"
+      ],
+      "recommended_action": "Conduct cell re-balancing cycle. If usable capacity remains below manufacturer specification, schedule battery pack replacement.",
+      "safety_note": "High-voltage system hazard. Work on traction battery must only be performed by qualified personnel equipped with 1000V rated insulated tooling and PPE.",
+      "related_telemetry": [
+        "battery_health",
+        "rul_hours",
+        "pack_voltage"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A1F",
+      "code_type": "standard_obd2",
+      "subsystem": "controller",
+      "severity": "critical",
+      "description": "Battery Energy Control Module. Internal processor self-check failure or watchdog error detected in the battery management system (BMS).",
+      "probable_causes": [
+        "BMS ECU internal microprocessor hardware fault",
+        "Corrupted BMS firmware or EEPROM memory parity error",
+        "Intermittent low-voltage supply or grounding to BMS board"
+      ],
+      "inspection_steps": [
+        "Measure 12V auxiliary supply voltage and chassis ground resistance at BMS connector",
+        "Check CAN bus communication traffic and look for frame error drops",
+        "Attempt BMS firmware re-flash using authorized service tool"
+      ],
+      "recommended_action": "Re-flash BMS control firmware. If internal RAM/ROM verification fails, replace the Battery Energy Control Module.",
+      "safety_note": "High-voltage system hazard. A malfunctioning BMS cannot guarantee contactor isolation. Disconnect manual service disconnect (MSD) before inspecting harness.",
+      "related_telemetry": [
+        "controller_health",
+        "battery_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A93",
+      "code_type": "standard_obd2",
+      "subsystem": "controller",
+      "severity": "high",
+      "description": "Inverter Cooling System Performance. Insufficient coolant flow or thermal dissipation causing inverter heat accumulation.",
+      "probable_causes": [
+        "Electric coolant pump failure or airlock in inverter cooling loop",
+        "Debris clogging inverter radiator cooling fins or intake duct",
+        "Low coolant level due to external leakage in cooling circuit"
+      ],
+      "inspection_steps": [
+        "Inspect coolant expansion reservoir level and look for fluid discoloration",
+        "Command electric coolant pump on via diagnostic software and verify flow",
+        "Inspect radiator matrix and ducting for dirt, insects, or physical obstructions"
+      ],
+      "recommended_action": "Top up coolant, bleed air from cooling circuit, and inspect electric pump actuation. Clean radiator fins.",
+      "safety_note": "Allow cooling circuit and inverter power electronics to cool down before opening pressurized reservoir caps or inspecting hoses.",
+      "related_telemetry": [
+        "inverter_temp_c",
+        "controller_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A0D",
+      "code_type": "standard_obd2",
+      "subsystem": "safety",
+      "severity": "critical",
+      "description": "High Voltage System Interlock Circuit High. High-voltage interlock loop (HVIL) opened or voltage signal exceeds operating window.",
+      "probable_causes": [
+        "Manual Service Disconnect (MSD) plug loose or removed",
+        "High-voltage component service cover or connector interlock pin disconnected",
+        "Corroded or broken wire in the low-voltage HVIL series loop"
+      ],
+      "inspection_steps": [
+        "Verify Manual Service Disconnect (MSD) is fully seated and lever locked",
+        "Inspect all high-voltage connector latch positions (inverter, battery, charger port)",
+        "Measure loop continuity through the HVIL circuit from BMS pinout"
+      ],
+      "recommended_action": "Reseat all high-voltage interlock connectors and ensure locking tabs are intact. Repair damaged loop wiring if open circuit is found.",
+      "safety_note": "Critical high-voltage hazard. When HVIL is open, traction contactors will isolate high voltage. Treat all exposed high-voltage terminals as energized until proven safe.",
+      "related_telemetry": [
+        "pack_voltage",
+        "controller_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A1B",
+      "code_type": "standard_obd2",
+      "subsystem": "controller",
+      "severity": "critical",
+      "description": "Drive Motor 'A' Control Module. Internal calculation or supervisory control fault detected within the motor control unit (MCU).",
+      "probable_causes": [
+        "Inverter motor controller (MCU) central processor or hardware safety calculation error",
+        "Internal MCU DSP/microcontroller fault",
+        "Phase current sensor offset drift or ADC failure",
+        "Severe electrical noise on 12V logic power rails"
+      ],
+      "inspection_steps": [
+        "Check MCU diagnostic error freeze frame for internal register codes",
+        "Inspect 12V logic supply ripple using an oscilloscope",
+        "Perform software diagnostic self-test of motor inverter"
+      ],
+      "recommended_action": "Cycle ignition and clear fault log. If code resets immediately, replace the motor controller unit (MCU).",
+      "safety_note": "High-voltage hazard. Disconnect 12V negative terminal and high-voltage service disconnect before handling motor controller wiring.",
+      "related_telemetry": [
+        "controller_health",
+        "failure_prediction"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0C73",
+      "code_type": "standard_obd2",
+      "subsystem": "controller",
+      "severity": "medium",
+      "description": "Motor Electronics Coolant Pump 'A' Control Performance. Inverter auxiliary cooling circulation pump operating outside commanded RPM range.",
+      "probable_causes": [
+        "Coolant pump impeller jammed by foreign debris",
+        "Loose, corroded, or damaged wiring harness to cooling pump",
+        "Worn brushless motor inside cooling pump assembly"
+      ],
+      "inspection_steps": [
+        "Check pump electrical connector for water intrusion and pin fretting",
+        "Verify 12V power supply and PWM speed control signal to pump",
+        "Inspect pump impeller for mechanical resistance by spinning manually"
+      ],
+      "recommended_action": "Clean electrical connectors and clear debris. Replace coolant pump assembly if internal mechanical binding exists.",
+      "safety_note": "Ensure vehicle key is in OFF position and pump is de-energized before hands-on inspection near moving impeller components.",
+      "related_telemetry": [
+        "inverter_temp_c",
+        "controller_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A2B",
+      "code_type": "standard_obd2",
+      "subsystem": "motor",
+      "severity": "medium",
+      "description": "Drive Motor 'A' Temperature Sensor Circuit Range/Performance. Thermistor feedback from drive motor stator windings is implausible or out of range.",
+      "probable_causes": [
+        "Motor stator internal RTD/NTC thermistor element open or shorted",
+        "Harness connector between drive motor and MCU has high contact resistance",
+        "Intermittent wiring chafing near rear swing arm or subframe"
+      ],
+      "inspection_steps": [
+        "Measure temperature sensor resistance at motor disconnect terminal",
+        "Compare sensor reading against cold ambient baseline temperature",
+        "Inspect wire harness routing along motor swing arm for rubbing or pinch marks"
+      ],
+      "recommended_action": "Repair wiring harness fault. If sensor is defective inside motor housing, replace stator assembly or motor unit.",
+      "safety_note": "High-voltage system hazard. Disconnect high-voltage safety interlock before unbolting motor power and sensor cable assemblies.",
+      "related_telemetry": [
+        "motor_health",
+        "motor_rpm"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0AA6",
+      "code_type": "standard_obd2",
+      "subsystem": "safety",
+      "severity": "critical",
+      "description": "Hybrid Battery Voltage System Isolation Fault. High-voltage isolation resistance to chassis ground has dropped below safe minimum threshold (typically < 100 ohms/volt).",
+      "probable_causes": [
+        "Moisture or water ingress inside high-voltage battery enclosure or charging socket",
+        "High-voltage orange cable shield chafed against metal chassis frame",
+        "Internal insulation breakdown in motor windings or inverter power module"
+      ],
+      "inspection_steps": [
+        "Use calibrated Megohmmeter (insulation resistance tester) at 500V/1000V DC on isolated circuits",
+        "Test battery pack, inverter, and AC/DC charger isolations separately",
+        "Inspect underbody and charging port for water accumulation or mud contamination"
+      ],
+      "recommended_action": "Isolate the component causing ground leakage by segmenting HV sub-circuits. Dry out, repair, or replace compromised assembly.",
+      "safety_note": "Extremely dangerous shock hazard. Potential high-voltage leakage to vehicle chassis. Wear Class 0 (1000V) electrical insulating gloves with leather protectors.",
+      "related_telemetry": [
+        "pack_voltage",
+        "battery_health",
+        "failure_prediction"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A78",
+      "code_type": "standard_obd2",
+      "subsystem": "controller",
+      "severity": "high",
+      "description": "Drive Motor 'A' Inverter Performance. Inverter power stage detected current imbalance or gate driver desaturation across motor phases U, V, or W.",
+      "probable_causes": [
+        "Failed IGBT or MOSFET switch module on one of the phases",
+        "Short circuit in motor stator winding phase-to-phase",
+        "Gate drive circuit voltage sag or optocoupler degradation"
+      ],
+      "inspection_steps": [
+        "Measure milliohm resistance balance across phases U-V, V-W, and W-U",
+        "Check for phase current distortion using diagnostic oscilloscope trace",
+        "Inspect motor phase cable bolt torque at inverter busbar output"
+      ],
+      "recommended_action": "Check motor phase resistance balance. If motor windings test good, replace the power inverter module.",
+      "safety_note": "High-voltage stored energy hazard. Wait a minimum of 10 minutes after disconnecting high voltage to allow internal DC bus discharge capacitors to drain below 50V.",
+      "related_telemetry": [
+        "inverter_temp_c",
+        "controller_health",
+        "motor_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A94",
+      "code_type": "standard_obd2",
+      "subsystem": "electrical",
+      "severity": "high",
+      "description": "DC/DC Converter Performance. Auxiliary DC/DC step-down converter failed to maintain 12V/14V low-voltage auxiliary bus voltage.",
+      "probable_causes": [
+        "Internal failure in high-voltage to low-voltage switching circuit",
+        "Blown high-voltage supply fuse to the DC/DC converter",
+        "Extreme overload or short circuit on 12V low-voltage accessories branch"
+      ],
+      "inspection_steps": [
+        "Measure 12V auxiliary system voltage while vehicle is active (should be 13.5V - 14.5V)",
+        "Inspect high-voltage input supply voltage to the DC/DC converter",
+        "Check 12V battery state-of-health and quiescent parasitic drain"
+      ],
+      "recommended_action": "Inspect DC/DC converter supply fuses. If input voltage is verified and 12V output remains below 12.0V under load, replace DC/DC converter.",
+      "safety_note": "The DC/DC converter combines high-voltage traction input (>300V) and low-voltage output (12V). Exercise full high-voltage safety isolation precautions.",
+      "related_telemetry": [
+        "pack_voltage",
+        "controller_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "P0A12",
+      "code_type": "standard_obd2",
+      "subsystem": "electrical",
+      "severity": "medium",
+      "description": "DC/DC Converter Enable Circuit Low. The enable signal line to the auxiliary DC/DC converter is reading low due to a short circuit to ground or loss of control supply voltage.",
+      "probable_causes": [
+        "DC/DC enable control circuit shorted to ground",
+        "Loss of control supply voltage or blown auxiliary feed fuse",
+        "Corroded or damaged pin in DC/DC converter control connector",
+        "VCU enable driver circuit low-side output fault"
+      ],
+      "inspection_steps": [
+        "Measure enable signal voltage and resistance to ground on control harness pin when key is ON",
+        "Inspect control wiring for chafing or pinch points grounded against metal chassis",
+        "Check auxiliary feed fuse continuity and VCU enable command status via diagnostic tool"
+      ],
+      "recommended_action": "Repair short-to-ground in enable wiring harness, replace blown auxiliary fuse, or clean and repair corroded connector terminals.",
+      "safety_note": "Ensure vehicle key is in OFF position and manual service disconnect is removed before disconnecting power electronics connectors.",
+      "related_telemetry": [
+        "pack_voltage",
+        "controller_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-001",
+      "code_type": "custom",
+      "subsystem": "charger",
+      "severity": "high",
+      "description": "Portable Charger Internal Hardware Fault (Solid Red LED). The off-board portable charging unit detected an internal safety circuit trip or self-diagnostic error.",
+      "probable_causes": [
+        "Mains AC supply phase reversal, missing earth/ground, or severe voltage surge",
+        "Internal charger pilot control module or relay contact failure",
+        "Charger overtemperature caused by blocked ventilation louvers"
+      ],
+      "inspection_steps": [
+        "Inspect charger unit LED status window (confirm solid red light)",
+        "Test wall outlet 3-pin AC socket with socket tester for correct ground/earth impedance",
+        "Ensure charger cooling vents are clear of dust, lint, and physical obstruction"
+      ],
+      "recommended_action": "Disconnect charger from wall socket and scooter. Test on a verified grounded 5A socket. If solid red LED persists, replace the portable charger unit.",
+      "safety_note": "Electrical shock hazard. Do not attempt to pry open or disassemble the charger enclosure. Refer unit replacement exclusively to authorized technicians.",
+      "related_telemetry": [
+        "pack_voltage",
+        "battery_temp_c",
+        "battery_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-002",
+      "code_type": "custom",
+      "subsystem": "brakes",
+      "severity": "medium",
+      "description": "Regenerative Braking Inhibited Due to High Battery Temperature. The BMS has temporarily deactivated regen braking to protect cells from overheating.",
+      "probable_causes": [
+        "Aggressive riding in high ambient temperatures (>40°C)",
+        "Prolonged continuous high-speed riding or steep hill descents",
+        "Traction battery pack operating near upper thermal cut-off"
+      ],
+      "inspection_steps": [
+        "Read real-time battery pack temperature telemetry via diagnostic interface",
+        "Verify dashboard indication of limited or disabled regen",
+        "Check battery pack casing for hot spots or foreign matter obstructing airflow"
+      ],
+      "recommended_action": "Allow the vehicle to rest and cool down in shade. Advise technician/rider that normal regen will automatically resume once temperature normalizes.",
+      "safety_note": "Vehicle braking distance will increase without regenerative assistance. Rely on mechanical disc brakes during this condition.",
+      "related_telemetry": [
+        "battery_temp_c",
+        "battery_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-003",
+      "code_type": "custom",
+      "subsystem": "controller",
+      "severity": "medium",
+      "description": "Powertrain Performance Restricted (Limp-Home Active). Vehicle operating in reduced-power protection state due to previous system error or latching fault.",
+      "probable_causes": [
+        "Persistent sensor plausibility mismatch across redundant throttle tracks",
+        "Temporary powertrain temperature spike recorded during previous run cycle",
+        "Active non-critical warning logged in central supervisor controller"
+      ],
+      "inspection_steps": [
+        "Perform full system diagnostic scan and extract all pending error DTCs",
+        "Inspect throttle grip sensor dual-channel analog voltage consistency",
+        "Review recorded telemetry freeze frames for voltage or temperature spikes"
+      ],
+      "recommended_action": "Resolve underlying root fault code, verify live throttle response, and clear DTC logs via service tool.",
+      "safety_note": "Exercise caution during road tests because acceleration and maximum speed are intentionally capped by controller firmware.",
+      "related_telemetry": [
+        "controller_health",
+        "motor_health",
+        "failure_prediction"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-004",
+      "code_type": "custom",
+      "subsystem": "controller",
+      "severity": "low",
+      "description": "Powertrain Throttled to Eco Mode on Low Charge. Controller forced Eco Mode and curtailed top speed to conserve remaining energy.",
+      "probable_causes": [
+        "Traction battery state of charge (SoC) dropped below 15-20%",
+        "Individual cell group voltage dipping under load near cut-off limit",
+        "Rider operating vehicle past low-battery dashboard warning"
+      ],
+      "inspection_steps": [
+        "Verify state of charge percentage and resting pack voltage",
+        "Check that Eco Mode indicator is illuminated on dashboard display",
+        "Verify vehicle will not toggle into Ride or Sport modes"
+      ],
+      "recommended_action": "Connect vehicle to charger and bring battery state of charge above 50%. Verify standard riding modes restore.",
+      "safety_note": "Low voltage lockout mode is standard vehicle protection behavior to prevent deep discharge cell damage. No high-voltage disassembly required.",
+      "related_telemetry": [
+        "pack_voltage",
+        "battery_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-005",
+      "code_type": "custom",
+      "subsystem": "charger",
+      "severity": "medium",
+      "description": "Charging Port Connector Lock Solenoid Jammed. Connector latching pin fails to retract, preventing removal of charging gun.",
+      "probable_causes": [
+        "Dirt, grit, or debris jammed inside charging port locking pin recess",
+        "Lock solenoid actuator mechanical seizure or stripped drive gear",
+        "Key was not turned to ON position to trigger connector release sequence"
+      ],
+      "inspection_steps": [
+        "Verify key is turned to ON position to send electrical unlock pulse",
+        "Listen for audible click of locking solenoid near the charging port flap",
+        "Inspect locking pin cavity with inspection light for physical contamination"
+      ],
+      "recommended_action": "Clean cavity around lock pin. If solenoid does not cycle with key ON command, replace charging port lock solenoid subassembly.",
+      "safety_note": "Do not yank or use pry tools to force the connector out. Forceful pulling will crack the charging port socket and damage high-voltage terminals.",
+      "related_telemetry": [
+        "controller_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-006",
+      "code_type": "custom",
+      "subsystem": "battery",
+      "severity": "critical",
+      "description": "Battery Thermal Runaway Warning Condition. Rapid temperature climb rate detected across pack sensors with high cell divergence.",
+      "probable_causes": [
+        "Severe internal lithium-ion cell short circuit",
+        "Mechanical impact puncture or crushing of lower battery enclosure",
+        "Overcharging due to defective external charger bypass"
+      ],
+      "inspection_steps": [
+        "Evacuate immediate area and observe from safe distance for smoke, hissing, or odor",
+        "Read telemetry temperature data remotely if connection allows",
+        "Inspect underbody enclosure for visible thermal deformation or charring"
+      ],
+      "recommended_action": "Immediately cordon off vehicle in a ventilated outdoor safety bay. In case of active fire, maintain copious water flooding as per OEM manual.",
+      "safety_note": "Extremely critical safety risk: potential fire, toxic fumes, and explosion hazard. Do not touch or approach without appropriate structural firefighting gear and self-contained breathing apparatus.",
+      "related_telemetry": [
+        "battery_temp_c",
+        "failure_prediction",
+        "rul_hours"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-007",
+      "code_type": "custom",
+      "subsystem": "controller",
+      "severity": "high",
+      "description": "Motor Inverter Power Stage Overtemperature. Internal temperature of inverter switches (MOSFETs) exceeded maximum safe rating (>85°C).",
+      "probable_causes": [
+        "Inverter heatsink cooling air duct clogged with mud, road grime, or bags",
+        "Heatsink thermal interface compound dried out or improperly seated",
+        "Heavy continuous riding in high-torque demand conditions"
+      ],
+      "inspection_steps": [
+        "Read inverter_temp_c telemetry value and compare to ambient",
+        "Check airflow passage over inverter heatsink under the frame",
+        "Inspect heatsink mounting bolts for correct factory torque"
+      ],
+      "recommended_action": "Clear all obstructions from inverter cooling passages and wash heatsink fins. Reapply thermal grease if inverter was serviced.",
+      "safety_note": "Allow inverter heatsink to cool down completely before touch inspection. Heatsink surfaces can reach temperatures causing severe skin burns.",
+      "related_telemetry": [
+        "inverter_temp_c",
+        "controller_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-008",
+      "code_type": "custom",
+      "subsystem": "battery",
+      "severity": "critical",
+      "description": "Traction Battery Pack Voltage Outside Permissible Range. Pack total voltage exceeds upper safety ceiling or collapses below lower critical cut-off.",
+      "probable_causes": [
+        "BMS total voltage measurement sensing resistor divider failure",
+        "Severe overcharge condition caused by faulty charger control loop",
+        "Complete drop-out of one or more battery cell blocks in series"
+      ],
+      "inspection_steps": [
+        "Measure pack terminal voltage using certified 1000V digital multimeter at test points",
+        "Compare physical meter reading with pack_voltage telemetry value",
+        "Check individual series module voltages to isolate dropped or overcharged blocks"
+      ],
+      "recommended_action": "Do not attempt to charge or ride the vehicle. Disconnect manual service disconnect and perform bench diagnostic on pack assembly.",
+      "safety_note": "Extreme electrical hazard. Voltages outside normal operating envelope indicate catastrophic pack regulation failure. Only certified high-voltage technicians may test.",
+      "related_telemetry": [
+        "pack_voltage",
+        "battery_health",
+        "failure_prediction"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-009",
+      "code_type": "custom",
+      "subsystem": "motor",
+      "severity": "high",
+      "description": "Permanent Magnet Drive Motor Overspeed Detected. Motor rotor mechanical RPM exceeded upper safety limit (>7000 RPM).",
+      "probable_causes": [
+        "Drive belt snapped or stripped teeth resulting in instant unloaded motor flare",
+        "Motor optical/magnetic resolver encoder tooth skip or loose mounting",
+        "Vehicle towed behind another vehicle with rear wheel turning (violating safety manual)"
+      ],
+      "inspection_steps": [
+        "Inspect drive belt tension and inspect belt teeth for missing segments",
+        "Inspect drive pulley on motor shaft and rear wheel driven sprocket",
+        "Check resolver sensor harness for signal interference or loose mounting screws"
+      ],
+      "recommended_action": "Replace damaged drive belt. Inspect motor bearings and resolver alignment. Clear overspeed flag.",
+      "safety_note": "Ensure vehicle key is OFF and motor is completely stationary before inspecting drive belt or pulleys to avoid finger entrapment injuries.",
+      "related_telemetry": [
+        "motor_rpm",
+        "motor_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-010",
+      "code_type": "custom",
+      "subsystem": "brakes",
+      "severity": "low",
+      "description": "Regenerative Braking Inhibited Due to High State of Charge (>85%). Normal system condition where regen is disabled to prevent cell overcharging.",
+      "probable_causes": [
+        "Vehicle freshly charged to 100% SoC and driven immediately",
+        "Regenerative braking energy has no available storage capacity in battery",
+        "Normal firmware safety threshold behavior as documented in owner guide"
+      ],
+      "inspection_steps": [
+        "Verify state of charge on dashboard is above 85%",
+        "Verify that regen icon shows disabled or reduced status",
+        "Ride vehicle until state of charge drops below 80% and re-verify regen activates"
+      ],
+      "recommended_action": "No repair needed. Explain to technician/customer that regen automatically engages once battery SoC falls below 80%.",
+      "safety_note": "Inform rider to use mechanical front and combined brakes normally while battery is fully charged.",
+      "related_telemetry": [
+        "pack_voltage",
+        "battery_health"
+      ],
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "ELE-011",
+      "code_type": "custom",
+      "subsystem": "safety",
+      "severity": "high",
+      "description": "Chassis Insulation Degradation Warning. Early detection of decreasing isolation resistance between HV components and vehicle chassis.",
+      "probable_causes": [
+        "Accumulated conductive road salt, brake dust, or dirty water near HV connectors",
+        "Micro-cracks developing in high-voltage wiring grommets or cable conduits",
+        "Early phase-to-ground moisture tracking in auxiliary heater or charging receptacle"
+      ],
+      "inspection_steps": [
+        "Perform visual inspection of all high-voltage orange conduits and strain reliefs",
+        "Conduct clean water wash of exterior chassis and dry with compressed air",
+        "Retest insulation resistance using diagnostic isolation self-test routine"
+      ],
+      "recommended_action": "Clean and dry all high-voltage pass-through ports. Replace cracked or aged rubber wire grommets.",
+      "safety_note": "High-voltage precaution: Address isolation degradation promptly before it escalates to an active P0AA6 isolation loss fault.",
+      "related_telemetry": [
+        "pack_voltage",
+        "battery_health",
+        "failure_prediction"
+      ],
+      "data_origin": "synthetic"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "why is regen not working",
+    "expected": ["ather450s_p33_03", "dtc_ELE-002", "dtc_ELE-010"]
+  },
+  {
+    "query": "regen doesn't work when the battery is hot",
+    "expected": ["dtc_ELE-002", "ather450s_p33_03"]
+  },
+  {
+    "query": "charger LED is solid red",
+    "expected": ["ather450s_p42_01", "dtc_ELE-001"]
+  },
+  {
+    "query": "charging connector won't come out",
+    "expected": ["ather450s_p41_01", "ather450s_p41_02", "dtc_ELE-005", "ather450s_p40_01"]
+  },
+  {
+    "query": "battery pack overheating thermal runaway",
+    "expected": ["dtc_ELE-006"]
+  },
+  {
+    "query": "scooter is in reduced power mode after an error",
+    "expected": ["dtc_ELE-003", "ather450s_p34_01"]
+  },
+  {
+    "query": "why did the scooter switch to Eco mode",
+    "expected": ["dtc_ELE-004", "ather450s_p34_01"]
+  },
+  {
+    "query": "recommended tyre pressure with a pillion",
+    "expected": ["ather450s_p20_02"]
+  },
+  {
+    "query": "how often should I charge if the scooter is idle",
+    "expected": ["ather450s_p44_01", "ather450s_p44_02"]
+  },
+  {
+    "query": "what to do if the battery catches fire",
+    "expected": ["ather450s_p24_01", "ather450s_p24_02"]
+  },
+  {
+    "query": "how do I reverse with Park Assist",
+    "expected": ["ather450s_p14_03", "ather450s_p30_01"]
+  },
+  {
+    "query": "inverter running too hot",
+    "expected": ["dtc_ELE-007", "dtc_P0A93"]
+  },
+  {
+    "query": "motor overspeed",
+    "expected": ["dtc_ELE-009"]
+  },
+  {
+    "query": "pack voltage too high or too low",
+    "expected": ["dtc_ELE-008"]
+  },
+  {
+    "query": "P0A80",
+    "expected": ["dtc_P0A80"]
+  },
+  {
+    "query": "what does P0A7F mean",
+    "expected": ["dtc_P0A7F"]
+  },
+  {
+    "query": "high voltage isolation fault to chassis",
+    "expected": ["dtc_P0AA6", "dtc_ELE-011"]
+  },
+  {
+    "query": "how to unplug the charger safely",
+    "expected": ["ather450s_p40_01"]
+  },
+  {
+    "query": "can I charge right after riding in the rain",
+    "expected": ["ather450s_p23_01", "ather450s_p23_02"]
+  },
+  {
+    "query": "DC/DC converter not keeping 12V",
+    "expected": ["dtc_P0A94", "dtc_P0A12"]
+  }
+]
